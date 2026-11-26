@@ -14,4 +14,8 @@ public interface IEmployeService {
     Employe getEmployeById(Long id);
 
     Set<Employe> getAllEmployes();
+
+    Employe desaffecterEmploye(Long idEmploye);
+
+    Employe affecterEmploye(Long idEmploye, Long idAgence);
 }

@@ -1,5 +1,7 @@
 package tn.esprit.tpfoyer.service.impl;
 
+import java.util.List;
+import java.time.LocalDate;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.tpfoyer.entities.Reservation;
@@ -38,5 +40,15 @@ public class ReservationServiceImpl implements IReservationService {
     @Override
     public Set<Reservation> getAllReservations() {
         return new HashSet<>(reservationRepository.findAll());
+    }
+
+    @Override
+    public List<Reservation> getReservationsDebutApres(LocalDate date) {
+        return reservationRepository.findByDateDebutAfter(date);
+    }
+
+    @Override
+    public List<Reservation> getReservationsFinAvant(LocalDate date) {
+        return reservationRepository.findByDateFinBefore(date);
     }
 }

@@ -1,5 +1,7 @@
 package tn.esprit.tpfoyer.service.impl;
 
+import java.util.List;
+import java.time.LocalDate;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.tpfoyer.entities.Maintenance;
@@ -38,5 +40,10 @@ public class MaintenanceServiceImpl implements IMaintenanceService {
     @Override
     public Set<Maintenance> getAllMaintenances() {
         return new HashSet<>(maintenanceRepository.findAll());
+    }
+
+    @Override
+    public List<Maintenance> getMaintenancesFinEntre(LocalDate debut, LocalDate fin) {
+        return maintenanceRepository.findByDateFinBetween(debut, fin);
     }
 }

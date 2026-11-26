@@ -1,5 +1,8 @@
 package tn.esprit.tpfoyer.Controller;
 
+import org.springframework.format.annotation.DateTimeFormat;
+import java.util.List;
+import java.time.LocalDate;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.tpfoyer.entities.Maintenance;
@@ -37,5 +40,12 @@ public class MaintenanceController {
     @GetMapping("/all")
     public Set<Maintenance> getAllMaintenances() {
         return maintenanceService.getAllMaintenances();
+    }
+
+    @GetMapping("/fin-entre/{debut}/{fin}")
+    public List<Maintenance> getMaintenancesFinEntre(
+            @PathVariable("debut") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate debut,
+            @PathVariable("fin") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fin) {
+        return maintenanceService.getMaintenancesFinEntre(debut, fin);
     }
 }

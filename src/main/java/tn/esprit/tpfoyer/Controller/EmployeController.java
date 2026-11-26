@@ -38,4 +38,15 @@ public class EmployeController {
     public Set<Employe> getAllEmployes() {
         return employeService.getAllEmployes();
     }
+
+    @PutMapping("/desaffecter/{idEmploye}")
+    public Employe desaffecterEmploye(@PathVariable("idEmploye") Long idEmploye) {
+        return employeService.desaffecterEmploye(idEmploye);
+    }
+
+    @PutMapping("/affecter/{idEmploye}/{idAgence}")
+    public Employe affecterEmploye(@PathVariable("idEmploye") Long idEmploye,
+                                   @PathVariable("idAgence") Long idAgence) {
+        return employeService.affecterEmploye(idEmploye, idAgence);
+    }
 }

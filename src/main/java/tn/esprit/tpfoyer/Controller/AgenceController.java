@@ -1,5 +1,6 @@
 package tn.esprit.tpfoyer.Controller;
 
+import java.util.List;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.tpfoyer.entities.Agence;
@@ -37,5 +38,15 @@ public class AgenceController {
     @GetMapping("/all")
     public Set<Agence> getAllAgences() {
         return agenceService.getAllAgences();
+    }
+
+    @GetMapping("/ville/{ville}")
+    public List<Agence> getAgencesByVille(@PathVariable("ville") String ville) {
+        return agenceService.getAgencesByVille(ville);
+    }
+
+    @GetMapping("/nom-se-termine-par/{chaine}")
+    public List<Agence> getAgencesByNomEndingWith(@PathVariable("chaine") String chaine) {
+        return agenceService.getAgencesByNomEndingWith(chaine);
     }
 }

@@ -1,5 +1,8 @@
 package tn.esprit.tpfoyer.Controller;
 
+import org.springframework.format.annotation.DateTimeFormat;
+import java.util.List;
+import java.time.LocalDate;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.tpfoyer.entities.Reservation;
@@ -37,5 +40,17 @@ public class ReservationController {
     @GetMapping("/all")
     public Set<Reservation> getAllReservations() {
         return reservationService.getAllReservations();
+    }
+
+    @GetMapping("/debut-apres/{date}")
+    public List<Reservation> getReservationsDebutApres(
+            @PathVariable("date") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        return reservationService.getReservationsDebutApres(date);
+    }
+
+    @GetMapping("/fin-avant/{date}")
+    public List<Reservation> getReservationsFinAvant(
+            @PathVariable("date") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        return reservationService.getReservationsFinAvant(date);
     }
 }
